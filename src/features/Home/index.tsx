@@ -11,10 +11,13 @@ export const HomePage = () => {
     <div className="flex flex-col">
       <HeroSection />
       <FeaturesSection />
-      <div className="mt-1 mb-4 px-2 rounded-full">
-        <StatsBar />
+      <div className="relative z-20 -mt-7 mb-5 px-4 sm:-mt-9 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
+          <StatsBar />
+        </div>
       </div>
-      <div className="m-6 ">
+
+      <div className="mt-10 ">
         <VideoSection />
       </div>
       <DashboardPreview />

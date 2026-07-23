@@ -51,7 +51,7 @@ const IconButton = ({
       disabled={disabled}
       type="button"
     >
-      <span>{label}</span>
+      <span className="flex items-center justify-center">{label}</span>
       {icon && <Icon src={icon} size={sizeClass.icon} />}
     </button>
   );

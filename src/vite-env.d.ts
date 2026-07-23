@@ -4,3 +4,25 @@ declare module '*.css' {
   const content: string;
   export default content;
 }
+
+/// <reference types="vite/client" />
+
+declare module "*.mp4" {
+  const src: string;
+  export default src;
+}
+
+declare module "*.MP4" {
+  const src: string;
+  export default src;
+}
+
+declare module "*.webm" {
+  const src: string;
+  export default src;
+}
+
+declare module "*.ogg" {
+  const src: string;
+  export default src;
+}

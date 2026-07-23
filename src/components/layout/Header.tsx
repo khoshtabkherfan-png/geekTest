@@ -1,119 +1,239 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/image/logo.png";
+
+const navItems = [
+  { label: "خانه", href: "/" },
+  { label: "امکانات", href: "#features" },
+  { label: "تعرفه‌ها", href: "#pricing" },
+  { label: "بلاگ", href: "#blog" },
+  { label: "تماس با ما", href: "#contact" },
+];
+
+const headerEase = [0.22, 1, 0.36, 1] as const;
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
-  // تشخیص اسکرول
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = () => setIsMenuOpen(false);
+
+  const handleAnchorClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (!href.startsWith("#")) {
+      closeMenu();
+      return;
+    }
+
+    event.preventDefault();
+
+    document.getElementById(href.slice(1))?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    closeMenu();
+  };
+
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 12);
     };
-    window.addEventListener("scroll", handleScroll);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // بستن منو با کلیک خارج
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        isMenuOpen &&
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        closeMenu();
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && isMenuOpen) {
+        closeMenu();
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    const desktopMedia = window.matchMedia("(min-width: 768px)");
+
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) closeMenu();
+    };
+
+    desktopMedia.addEventListener("change", closeOnDesktop);
+
+    return () => desktopMedia.removeEventListener("change", closeOnDesktop);
   }, []);
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
-
-  const navItems = [
-    { label: "خانه", href: "/" },
-    { label: "امکانات", href: "#features" },
-    { label: "تعرفه‌ها", href: "#pricing" },
-    { label: "بلاگ", href: "#blog" },
-    { label: "تماس با ما", href: "#contact" },
-  ];
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/95 backdrop-blur-xl shadow-md border-b border-[#94B49F]/20"
-          : "bg-white/90 backdrop-blur-md border-b border-[#CEE5D0]"
-      }`}
+      ref={headerRef}
+      className={`
+        fixed inset-x-0 top-0 z-50 transition-all duration-300
+        ${
+          isScrolled || isMenuOpen
+            ? "border-b border-[#169976]/10 bg-white/80 shadow-[0_8px_28px_rgba(25,70,51,0.06)] backdrop-blur-xl"
+            : "border-b border-transparent bg-white/25 backdrop-blur-sm"
+        }
+      `}
     >
-      <div className="container mx-auto px-5 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* LOGO - فقط تصویر با سایز بهینه */}
-          <a href="/" className="flex items-center group">
-            <div className="relative">
-              <img
-                src={logo}
-                alt="GeekTest"
-                className="h-12 md:h-14 lg:h-32 w-auto transition-transform duration-300 group-hover:scale-105 drop-shadow-sm"
-                loading="eager"
-              />
-              {/* Glow subtle */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-[#94B49F]/20 to-[#ECB390]/20 rounded-full blur-2xl opacity-0 group-hover:opacity-60 transition-opacity -z-10" />
-            </div>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-[68px] items-center justify-between sm:h-[72px]">
+          {/* Logo */}
+          <a
+            href="/"
+            className="group flex shrink-0 items-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#169976] focus-visible:ring-offset-2"
+          >
+            <img
+              src={logo}
+              alt="GeekTest"
+              className="h-20 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-32"
+              loading="eager"
+            />
           </a>
 
-          {/* NAV - DESKTOP */}
-          <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+          {/* Desktop navigation */}
+          <nav
+            aria-label="ناوبری اصلی"
+            className="hidden items-center gap-1 md:flex"
+          >
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="relative text-[15.5px] font-medium text-gray-700 hover:text-[#94B49F] transition-colors duration-200 py-1 group"
+                onClick={(event) => handleAnchorClick(event, item.href)}
+                className="
+                  rounded-xl px-3 py-2 text-sm font-medium text-slate-600
+                  transition-colors duration-200 hover:bg-[#169976]/7
+                  hover:text-[#137a5e]
+                  focus-visible:outline-none focus-visible:ring-2
+                  focus-visible:ring-[#169976]/45
+                  lg:px-4 lg:text-[15px]
+                "
               >
                 {item.label}
-                <span className="absolute -bottom-1 right-0 w-0 h-[2.5px] bg-[#94B49F] group-hover:w-full transition-all duration-300 rounded" />
               </a>
             ))}
           </nav>
 
-          {/* MOBILE MENU BUTTON */}
+          
+
+          {/* Mobile toggle */}
           <button
-            onClick={toggleMenu}
-            className="md:hidden w-11 h-11 flex items-center justify-center rounded-2xl hover:bg-[#CEE5D0] transition-colors"
-            aria-label="Toggle menu"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="
+              inline-flex h-11 w-11 items-center justify-center rounded-xl
+              border border-[#169976]/10 bg-white/65 text-slate-700
+              shadow-sm backdrop-blur-sm transition-colors duration-200
+              hover:bg-white focus-visible:outline-none
+              focus-visible:ring-2 focus-visible:ring-[#169976]
+              md:hidden
+            "
+            aria-label={isMenuOpen ? "بستن منو" : "باز کردن منو"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
           >
-            {isMenuOpen ? (
-              <X size={28} className="text-gray-700" />
-            ) : (
-              <Menu size={28} className="text-gray-700" />
-            )}
+            <AnimatePresence initial={false} mode="wait">
+              {isMenuOpen ? (
+                <motion.span
+                  key="close"
+                  initial={{ opacity: 0, rotate: -80, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 80, scale: 0.7 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <X size={21} strokeWidth={2.2} />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="menu"
+                  initial={{ opacity: 0, rotate: 80, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: -80, scale: 0.7 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <Menu size={22} strokeWidth={2.2} />
+                </motion.span>
+              )}
+            </AnimatePresence>
           </button>
         </div>
-
-        {/* MOBILE MENU */}
-        <div
-          ref={menuRef}
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
-            isMenuOpen ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0"
-          }`}
-        >
-          <div className="bg-white border-t border-[#CEE5D0] py-6 px-4 rounded-b-3xl shadow-lg">
-            <nav className="flex flex-col gap-1">
-              {navItems.map((item, index) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className="px-5 py-4 text-lg font-medium text-gray-700 hover:bg-[#FCF8E8] hover:text-[#94B49F] rounded-2xl transition-all"
-                  style={{ animationDelay: `${index * 40}ms` }}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </div>
       </div>
+
+      {/* Mobile navigation */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            id="mobile-navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: headerEase }}
+            className="overflow-hidden md:hidden"
+          >
+            <nav
+              aria-label="ناوبری موبایل"
+              className="border-t border-[#169976]/10 bg-white/90 px-4 pb-5 pt-3 backdrop-blur-xl"
+            >
+              <div className="container mx-auto">
+                <div className="flex flex-col gap-1">
+                  {navItems.map((item, index) => (
+                    <motion.a
+                      key={item.label}
+                      href={item.href}
+                      onClick={(event) => handleAnchorClick(event, item.href)}
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        delay: 0.05 + index * 0.045,
+                        duration: 0.24,
+                      }}
+                      className="
+                        rounded-xl px-4 py-3 text-right text-[15px] font-medium
+                        text-slate-700 transition-colors hover:bg-[#169976]/7
+                        hover:text-[#137a5e] focus-visible:outline-none
+                        focus-visible:ring-2 focus-visible:ring-[#169976]/45
+                      "
+                    >
+                      {item.label}
+                    </motion.a>
+                  ))}
+                </div>
+
+                
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

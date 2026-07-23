@@ -1,74 +1,234 @@
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Text from "@/components/Text";
-import IconButton from "@/components/IconButton";
-import image from "@assets/image/f.png";
+import Button from "@/components/button";
+
+import heroDesktop from "@/assets/image/heroDesktop.png";
+import heroMobile from "@/assets/image/heroMobile.jpeg";
+
+const heroEase = [0.22, 1, 0.36, 1] as const;
+
+const fadeUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: (index: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: 0.1 + index * 0.1,
+      duration: 0.6,
+      ease: heroEase,
+    },
+  }),
+};
 
 export const HeroSection = () => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const handleLogin = () => {
+    window.open(
+      "https://panel.geektest.ir/login",
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
+
+  const handleDemo = () => {
+    document.getElementById("demo")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <section
-      className="relative pt-16 pb-16 lg:pt-20 overflow-hidden"
-      style={{
-        background: "linear-gradient(135deg, #FDFFB8 0%, #CEE5D0 100%)",
-      }}
+      aria-labelledby="hero-title"
+      className="relative isolate min-h-[720px] overflow-hidden  sm:min-h-[760px] md:min-h-[650px] lg:min-h-[700px] xl:min-h-[760px]"
     >
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-          {/* محتوای متنی - مطابق تصویر */}
-          <div className="flex flex-col items-center gap-y-4 lg:gap-y-6 justify-center text-center">
-            <Text
-              variant="display"
-              weight="bold"
-              className="text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-gray-600 tracking-[-2px]"
-            >
-              سیستم هوشمند مدیریت
-            </Text>
-            <Text
-              variant="display"
-              weight="bold"
-              className="text-4xl md:text-5xl lg:text-5xl leading-[1.1] text-[#169976] tracking-[-2px] -mt-2"
-            >
-              مراکز مشاوره تحصیلی
-            </Text>
+      {/* تصویر مخصوص موبایل */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-cover bg-right-bottom"
+        style={{
+          backgroundImage: `url(${heroMobile})`,
+        }}
+      />
 
+      {/* تصویر مخصوص دسکتاپ */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 hidden bg-cover bg-center bg-no-repeat md:block"
+        style={{
+          backgroundImage: `url(${heroDesktop})`,
+        }}
+      />
+
+      <div
+        className="
+          container relative z-10 mx-auto flex min-h-[720px] px-5
+          sm:min-h-[760px] sm:px-7
+          md:min-h-[650px] md:px-8
+          lg:min-h-[700px] lg:px-12
+          xl:min-h-[760px] xl:px-16
+        "
+      >
+        {/*
+          موبایل: متن در بالای تصویر، وسط‌چین.
+          دسکتاپ: متن در فضای خالی سمت چپ تصویر، چپ‌چین.
+        */}
+        <div
+          className="
+            flex w-full flex-col items-center pt-[20%] text-center
+            sm:pt-10
+            md:w-[52%] md:items-start  md:pt-[10%] md:text-right
+            xl:w-[46%]
+          "
+        >
+
+
+          {/* عنوان */}
+          <motion.div
+            custom={1}
+            variants={fadeUp}
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            // className="mt-5"
+          >
+            <Text
+              id="hero-title"
+              variant="title"
+              weight="bold"
+              className="
+                text-[2rem] font-bold leading-[1.2] tracking-tight text-slate-800
+                sm:text-[2.5rem]
+                md:text-[2.85rem]
+                lg:text-5xl
+                xl:text-[3.5rem]
+              "
+            >
+              برنامه‌ریزی تحصیلی،
+              <br />
+              <span className="text-[#169976]">ساده، دقیق و هوشمند</span>
+            </Text>
+          </motion.div>
+
+          {/* توضیح */}
+          <motion.div
+            custom={2}
+            variants={fadeUp}
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            className="mt-4"
+          >
             <Text
               variant="subtitle"
-              className="mt-6 text-lg md:text-xl lg:text-2xl text-gray-500 max-w-2xl mx-auto leading-relaxed"
+              className="
+                mx-auto max-w-md text-sm leading-7 text-slate-600
+                sm:text-base sm:leading-8
+                md:mx-0 md:max-w-lg md:text-lg
+              "
             >
-              پلتفرم یکپارچه برای مدیریت دانش‌آموزان، برنامه‌ریزی، آزمون،
-              گزارش‌گیری و تحلیل عملکرد
+              مدیران، مشاوران و دانش‌آموزان در یک مسیر هماهنگ برای برنامه‌ریزی،
+              اجرا و ارزیابی مؤثر مطالعه.
             </Text>
+          </motion.div>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <IconButton
-                label="درخواست دمو"
-                className="px-10 py-3.5 bg-[#169976]/70 hover:bg-[#99BC85] text-white text-base md:text-lg font-semibold rounded-2xl shadow-lg shadow-[#94B49F]/30 transition-all duration-300 hover:scale-105"
-              />
-              <IconButton
-                label="مشاهده امکانات"
-                className="px-8 py-3.5 bg-white border-2 border-[#FDFFB8] text-zinc-600 hover:bg-[#FCF8E8] text-base md:text-lg font-semibold rounded-2xl transition-all duration-300 hover:scale-105"
-              />
-            </div>
-          </div>
+          {/* ویژگی‌های کوتاه */}
+          <motion.div
+            custom={3}
+            variants={fadeUp}
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            className="
+              mt-5 flex flex-wrap justify-center gap-2
+              md:justify-start
+            "
+          >
+            {["برنامه هفتگی", "پیگیری پیشرفت", "گزارش هوشمند"].map((item) => (
+              <span
+                key={item}
+                className="
+                    rounded-full border border-white/70 bg-white/70
+                    px-3 py-1.5 text-xs font-medium text-slate-600
+                    shadow-sm backdrop-blur-sm
+                  "
+              >
+                {item}
+              </span>
+            ))}
+          </motion.div>
 
-          {/* Mockup لپ‌تاپ + موبایل - مطابق تصویر */}
-          <div className="flex-1 relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[620px] lg:max-w-[680px]">
-              {/* Shadow Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#94B49F]/15 via-transparent to-[#ECB390]/15 rounded-[4rem] blur-3xl -z-10 scale-95" />
+          {/* CTA */}
+          <motion.div
+            custom={4}
+            variants={fadeUp}
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            className="
+              mt-7 flex w-full max-w-md flex-col gap-3
+              sm:flex-row
+              md:max-w-none md:justify-start
+            "
+          >
+            <motion.div
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              className="w-full sm:w-auto"
+            >
+              <Button
+                variant="primary"
+                size="style1"
+                onClick={handleDemo}
+                className="
+                  !w-full !max-w-none rounded-2xl !bg-[#169976]
+                  px-7 py-3.5 text-base font-bold text-white
+                  shadow-lg shadow-[#169976]/25
+                  transition-colors duration-300
+                  hover:!bg-[#117a5d]
+                  sm:!w-auto
+                "
+              >
+                مشاهده نسخه دمو
+              </Button>
+            </motion.div>
 
-              {/* Laptop Mockup */}
-              <img
-                src={image}
-                alt="داشبورد GeekTest"
-                className="w-full shadow-2xl rounded-3xl border border-white/70 relative z-10"
-              />
-            </div>
-          </div>
+            <motion.div
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              className="w-full sm:w-auto"
+            >
+              <Button
+                variant="primary"
+                size="style1"
+                onClick={handleLogin}
+                className="
+                  !w-full !max-w-none rounded-2xl
+                  border-2 border-[#169976] !bg-white/45
+                  px-7 py-3.5 text-base font-bold text-[#137a5e]
+                  backdrop-blur-sm transition-colors duration-300
+                  hover:!bg-white/80
+                  sm:!w-auto
+                "
+              >
+                ورود به پلتفرم
+              </Button>
+            </motion.div>
+          </motion.div>
+
+          <motion.p
+            custom={5}
+            variants={fadeUp}
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            className="mt-4 text-xs text-slate-500 sm:text-sm"
+          >
+            بدون نیاز به نصب · قابل استفاده در موبایل و دسکتاپ
+          </motion.p>
         </div>
       </div>
-
-      {/* Decorative Elements */}
-      <div className="absolute top-12 right-12 w-64 h-64 bg-[#94B49F]/10 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-20 left-12 w-80 h-80 bg-[#ECB390]/10 rounded-full blur-3xl -z-10" />
     </section>
   );
 };
+
+export default HeroSection;

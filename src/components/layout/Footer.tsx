@@ -1,152 +1,232 @@
+import { ArrowUpLeft, Mail, MapPin, Phone } from "lucide-react";
 import Text from "@/components/Text";
-import {
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import logo from "@/assets/image/logo.png";
 
 const footerLinks = [
   {
-    title: "دسترسی سریع",
+    title: "پلتفرم",
     items: [
-      { label: "خانه", href: "#" },
+      { label: "خانه", href: "/" },
       { label: "امکانات", href: "#features" },
-      { label: "پنل مشاور", href: "#consultant" },
-      { label: "بلاگ", href: "#" },
+      { label: "ویدیوی معرفی", href: "#demo" },
+      { label: "تعرفه‌ها", href: "#pricing" },
     ],
   },
   {
     title: "پشتیبانی",
     items: [
-      { label: "مرکز راهنما", href: "#" },
-      { label: "سوالات متداول", href: "#faq" },
+      { label: "مرکز راهنما", href: "#help" },
+      { label: "سؤالات متداول", href: "#faq" },
       { label: "تماس با ما", href: "#contact" },
-      { label: "حریم خصوصی", href: "#" },
+      { label: "حریم خصوصی", href: "/privacy" },
     ],
   },
 ];
 
+const contactItems = [
+  {
+    label: "۰۹۳۳۷۵۵۶۵۰۹",
+    href: "tel:+989337556509",
+    icon: Phone,
+  },
+  {
+    label: "info@geektest.ir",
+    href: "mailto:info@geektest.ir",
+    icon: Mail,
+  },
+  {
+    label: "مشهد، خیابان مهدی، مهدی ۲",
+    href: "https://www.google.com/maps/search/?api=1&query=Mashhad",
+    icon: MapPin,
+    external: true,
+  },
+];
+
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Intl.DateTimeFormat("fa-IR", {
+    year: "numeric",
+  }).format(new Date());
+
+  const handleAnchorClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (!href.startsWith("#")) return;
+
+    event.preventDefault();
+
+    document.getElementById(href.slice(1))?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   return (
-    <footer className="bg-gradient-to-b from-green2/20 to-whiteBackGround border-t border-green2/30 mt-auto">
-      {/* بخش بالایی فوتر */}
-      <div className="container pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-          {/* ستون اول: برند + توضیح */}
-          <div className="col-span-1 sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-9 h-9 bg-gradient-to-br from-orange1 to-orange2 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">G</span>
-              </div>
-              <Text variant="title" weight="bold" className="text-orange1">
-                GeeKTest
-              </Text>
-            </div>
+    <footer
+      id="contact"
+      className="relative px-4 overflow-hidden border-t border-[#169976]/10 bg-[#fbfdfb]"
+    >
+      {/* soft background decorations */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-8 h-72 w-72 rounded-full bg-[#169976]/6 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#f4c95d]/10 blur-3xl"
+      />
+
+      <div className="container relative z-10 mx-auto px-5 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand */}
+          <div className="sm:col-span-2 lg:col-span-4">
+            <a
+              href="/"
+              aria-label="بازگشت به صفحه اصلی GeekTest"
+              className="inline-flex rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#169976] focus-visible:ring-offset-2"
+            >
+              <img
+                src={logo}
+                alt="GeekTest"
+                loading="lazy"
+                className="h-11 w-auto object-contain sm:h-12"
+              />
+            </a>
 
             <Text
               variant="body"
-              className="text-typography-mute leading-relaxed text-sm"
+              className="mt-4 max-w-sm text-sm leading-7 text-slate-500 sm:text-[15px]"
             >
-              پلتفرم هوشمند مدیریت مراکز مشاوره تحصیلی. همراه معلم‌ها و
-              دانش‌آموزان برای رسیدن به موفقیت.
+              پلتفرم هوشمند مدیریت و برنامه‌ریزی تحصیلی؛ همراه مشاوران،
+              دانش‌آموزان و مراکز آموزشی در مسیر پیشرفت.
             </Text>
 
-            {/* شبکه‌های اجتماعی - در فوتر موبایل */}
-            <div className="flex gap-3 mt-4">
-              {[
-                { Icon: "✔", href: "#" },
-                { Icon: "💼", href: "#" },
-                { Icon: "🐦", href: "#" },
-              ].map(({  href }, index) => (
-                <a
-                  key={index}
-                  href={href}
-                  className="w-9 h-9 rounded-full bg-green2/50 flex items-center justify-center hover:bg-orange1 hover:text-white transition-colors text-typography-mute hover:shadow-md"
-                  aria-label="شبکه اجتماعی"
-                >
-                  {/* <Icon className="w-4 h-4" /> */}
-                </a>
-              ))}
-            </div>
+            <a
+              href="https://panel.geektest.ir/login"
+              target="_blank"
+              rel="noreferrer"
+              className="
+                mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#137a5e]
+                transition-opacity hover:opacity-70 focus-visible:outline-none
+                focus-visible:ring-2 focus-visible:ring-[#169976]
+                focus-visible:ring-offset-2
+              "
+            >
+              ورود به پلتفرم
+              <ArrowUpLeft size={17} strokeWidth={2.2} />
+            </a>
           </div>
 
-          {/* ستون‌های لینک‌ها */}
+          {/* Navigation */}
           {footerLinks.map((group) => (
-            <div key={group.title}>
+            <nav
+              key={group.title}
+              aria-label={group.title}
+              className="lg:col-span-2"
+            >
               <Text
                 variant="subtitle"
                 weight="semibold"
-                className="text-typography-base mb-3"
+                className="text-base text-slate-800"
               >
                 {group.title}
               </Text>
-              <ul className="space-y-2.5">
+
+              <ul className="mt-4 space-y-3">
                 {group.items.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
-                      className="text-sm text-typography-mute hover:text-orange1 transition-colors duration-200"
+                      onClick={(event) => handleAnchorClick(event, item.href)}
+                      className="
+                        text-sm text-slate-500 transition-colors duration-200
+                        hover:text-[#137a5e] focus-visible:outline-none
+                        focus-visible:ring-2 focus-visible:ring-[#169976]/45
+                      "
                     >
                       {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
 
-          {/* اطلاعات تماس - در موبایل زیر لینک‌ها */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          {/* Contact */}
+          <div className="sm:col-span-2 lg:col-span-4">
             <Text
               variant="subtitle"
               weight="semibold"
-              className="text-typography-base mb-3"
+              className="text-base text-slate-800"
             >
-              تماس با ما
+              ارتباط با ما
             </Text>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3 text-sm text-typography-mute">
-                <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 text-orange1" />
-                <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-typography-mute">
-                <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 text-orange1" />
-                <span>info@geektest.ir</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-typography-mute">
-                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-orange1" />
-                <span>تهران، خیابان ولیعصر، پلاک ۱۲۳</span>
-              </li>
+
+            <ul className="mt-4 space-y-3.5">
+              {contactItems.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noreferrer" : undefined}
+                      className="
+                        group flex items-start gap-3 rounded-xl py-1 text-sm
+                        text-slate-500 transition-colors hover:text-[#137a5e]
+                        focus-visible:outline-none focus-visible:ring-2
+                        focus-visible:ring-[#169976]/45
+                      "
+                    >
+                      <span
+                        className="
+                          flex h-8 w-8 shrink-0 items-center justify-center
+                          rounded-lg bg-[#169976]/8 text-[#169976]
+                          transition-colors group-hover:bg-[#169976]/14
+                        "
+                      >
+                        <Icon size={15} strokeWidth={2} />
+                      </span>
+
+                      <span className="pt-1.5 leading-5">{item.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
       </div>
 
-      {/* بخش پایینی فوتر (کپی‌رایت) */}
-      <div className="border-t border-green2/30">
-        <div className="container py-4 sm:py-5">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
-            <Text
-              variant="caption"
-              className="text-typography-mute/70 text-xs sm:text-sm"
-            >
-              © {currentYear} تمامی حقوق محفوظ است. | GeeKTest
-            </Text>
+      {/* Bottom bar */}
+      <div className="relative z-10 border-t border-slate-200/70">
+        <div className="container mx-auto flex flex-col items-center justify-between gap-3 px-5 py-5 text-center sm:flex-row sm:px-6 sm:text-right lg:px-8">
+          <p className="text-xs leading-6 text-slate-400 sm:text-sm">
+            © {currentYear} GeekTest. تمامی حقوق محفوظ است.
+          </p>
 
-            <div className="flex items-center gap-4 text-xs sm:text-sm text-typography-mute/60">
-              <a href="#" className="hover:text-orange1 transition-colors">
-                حریم خصوصی
-              </a>
-              <span className="w-px h-3 bg-green2/50" />
-              <a href="#" className="hover:text-orange1 transition-colors">
-                شرایط استفاده
-              </a>
-            </div>
+          <div className="flex items-center gap-4 text-xs sm:text-sm">
+            <a
+              href="/privacy"
+              className="text-slate-400 transition-colors hover:text-[#137a5e]"
+            >
+              حریم خصوصی
+            </a>
+
+            <span aria-hidden="true" className="h-3 w-px bg-slate-200" />
+
+            <a
+              href="/terms"
+              className="text-slate-400 transition-colors hover:text-[#137a5e]"
+            >
+              شرایط استفاده
+            </a>
           </div>
         </div>
       </div>
     </footer>
   );
 };
+
+export default Footer;
