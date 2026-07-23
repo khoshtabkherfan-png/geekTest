@@ -20,9 +20,7 @@ export const HomePage = () => {
       <div className="mt-10 ">
         <VideoSection />
       </div>
-      <DashboardPreview />
       {/* <TrustLogos /> */}
-      {/* <FinalCTA /> */}
     </div>
   );
 };
