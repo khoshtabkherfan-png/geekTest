@@ -2,7 +2,7 @@ import { HeroSection } from "./components/HeroSection";
 import { FeaturesSection } from "./components/FeaturesSection";
 
 import { StatsBar } from "./components/StatsSection";
-\
+
 import { VideoSection } from "./components/VideoSection";
 
 export const HomePage = () => {
