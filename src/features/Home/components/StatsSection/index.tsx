@@ -52,9 +52,9 @@ const stats = [
 
 const statEase = [0.22, 1, 0.36, 1] as const;
 
-const toFaNum = (value: number) => {
-  return new Intl.NumberFormat("fa-IR").format(value);
-};
+// const toFaNum = (value: number) => {
+//   return new Intl.NumberFormat("fa-IR").format(value);
+// };
 
 const AnimatedCounter = ({
   value,
@@ -95,9 +95,9 @@ const AnimatedCounter = ({
     <span
       ref={ref}
       className="inline-flex items-baseline gap-0.5 tabular-nums"
-      aria-label={`${toFaNum(value)}${suffix}`}
+      aria-label={`${(value)}${suffix}`}
     >
-      <span>{toFaNum(displayValue)}</span>
+      <span>{(displayValue)}</span>
 
       {suffix && (
         <span className="text-[0.72em] font-bold leading-none">{suffix}</span>

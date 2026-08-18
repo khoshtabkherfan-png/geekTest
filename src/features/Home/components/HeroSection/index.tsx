@@ -3,7 +3,7 @@ import Text from "@/components/Text";
 import Button from "@/components/button";
 
 import heroDesktop from "@/assets/image/heroDesktop.png";
-import heroMobile from "@/assets/image/heroMobile.jpeg";
+import heroMobile from "@/assets/image/heroMobile.jpg";
 
 const heroEase = [0.22, 1, 0.36, 1] as const;
 

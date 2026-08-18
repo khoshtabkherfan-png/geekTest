@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /student/
+Disallow: /advisor/
+Disallow: /manager/
+Disallow: /login
+Disallow: /otp
+Disallow: /api/
+
+Sitemap: https://geektest.ir/sitemap.xml

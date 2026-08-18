@@ -13,8 +13,8 @@ import Text from "@/components/Text";
 import studentVideo from "@/assets/video/advisor-panel.MP4";
 import advisorVideo from "@/assets/video/advisor-panel.MP4";
 
-import studentThumbnail from "@/assets/video/studentThumbnail.jpeg";
-import advisorThumbnail from "@/assets/video/advisorThumbnail.jpeg";
+import studentThumbnail from "@/assets/video/studentThumbnail.jpg";
+import advisorThumbnail from "@/assets/video/advisorThumbnail.jpg";
 
 type VideoItem = {
   id: "student" | "advisor";

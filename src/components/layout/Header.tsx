@@ -113,14 +113,13 @@ export const Header = () => {
             <img
               src={logo}
               alt="GeekTest"
-              className="h-20 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-32"
+              className="h-16 object-cover transition-transform duration-300 group-hover:scale-[1.03] sm:h-24"
               loading="eager"
             />
           </a>
 
           {/* Desktop navigation */}
           <nav
-            aria-label="ناوبری اصلی"
             className="hidden items-center gap-1 md:flex"
           >
             {navItems.map((item) => (

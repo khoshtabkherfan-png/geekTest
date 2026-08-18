@@ -20,7 +20,7 @@
 
   body {
     direction: rtl;
-    background-color: #FCF8E8;
+    background-color: #fcf8e86e;
     color: #171515;
     min-height: 100vh;
   }
@@ -69,4 +69,14 @@
       padding-bottom: 5rem;
     }
   }
+    @layer utilities {
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+  
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    }
 }

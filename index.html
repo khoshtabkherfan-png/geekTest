@@ -1,11 +1,124 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>geektest</title>
+
+    <!-- Primary SEO -->
+    <title>گیک تست | GeekTest نرم‌افزار مدیریت مشاوره کنکور</title>
+    <meta
+      name="description"
+      content="گیک تست (GeekTest) نرم‌افزار مدیریت مشاوره کنکور برای مشاوران و مؤسسات. برنامه‌ریزی مطالعاتی، پیگیری دانش‌آموزان کنکوری و گزارش‌گیری حرفه‌ای در یک پنل."
+    />
+    <meta
+      name="keywords"
+      content="گیک تست, گیک‌تست, GeekTest, geektest, نرم افزار مشاوره کنکور, سامانه مشاوره کنکور, پنل مشاور کنکور, برنامه ریزی کنکور"
+    />
+    <meta name="author" content="گیک تست | GeekTest" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="theme-color" content="#169976" />
+    <meta name="application-name" content="گیک تست" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://geektest.ir/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="گیک تست" />
+    <meta property="og:url" content="https://geektest.ir/" />
+    <meta
+      property="og:title"
+      content="گیک تست | GeekTest نرم‌افزار مدیریت مشاوره کنکور"
+    />
+    <meta
+      property="og:description"
+      content="برنامه‌ریزی مطالعاتی، پیگیری دانش‌آموزان کنکوری و گزارش‌گیری برای مشاوران و مؤسسات — گیک تست (GeekTest)."
+    />
+    <meta property="og:image" content="https://geektest.ir/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="گیک تست | نرم‌افزار مدیریت مشاوره کنکور" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="گیک تست | GeekTest نرم‌افزار مدیریت مشاوره کنکور"
+    />
+    <meta
+      name="twitter:description"
+      content="نرم‌افزار مدیریت مشاوره کنکور برای مشاور، دانش‌آموز و مؤسسه — گیک تست (GeekTest)."
+    />
+    <meta name="twitter:image" content="https://geektest.ir/og-cover.jpg" />
+
+    <!-- Performance hints -->
+    <link rel="preconnect" href="https://panel.geektest.ir" crossorigin />
+    <link rel="dns-prefetch" href="https://panel.geektest.ir" />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://geektest.ir/#organization",
+            "name": "گیک تست",
+            "alternateName": ["GeekTest", "geektest", "گیک‌تست", "Geek Test"],
+            "url": "https://geektest.ir/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://geektest.ir/logo.png"
+            },
+            "email": "info@geektest.ir",
+            "telephone": "+98-933-755-6509",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "مشهد",
+              "addressCountry": "IR"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://geektest.ir/#website",
+            "url": "https://geektest.ir/",
+            "name": "گیک تست",
+            "alternateName": ["GeekTest", "geektest"],
+            "inLanguage": "fa-IR",
+            "publisher": {
+              "@id": "https://geektest.ir/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "گیک تست",
+            "alternateName": "GeekTest",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "fa-IR",
+            "url": "https://geektest.ir/",
+            "description": "گیک تست (GeekTest) نرم‌افزار مدیریت مشاوره کنکور برای برنامه‌ریزی مطالعاتی، پیگیری دانش‌آموزان کنکوری و گزارش‌گیری حرفه‌ای.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "IRR",
+              "description": "امکان دریافت دسترسی آزمایشی"
+            },
+            "publisher": {
+              "@id": "https://geektest.ir/#organization"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

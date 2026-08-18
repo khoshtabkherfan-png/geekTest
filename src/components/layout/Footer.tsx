@@ -2,6 +2,12 @@ import { ArrowUpLeft, Mail, MapPin, Phone } from "lucide-react";
 import Text from "@/components/Text";
 import logo from "@/assets/image/logo.png";
 
+const ENAMAD_HREF =
+  "https://trustseal.enamad.ir/?id=7224233&Code=v4dkzkYKafKhTo99PpzXvLcgZ4UwA772";
+
+const ENAMAD_IMG =
+  "https://trustseal.enamad.ir/logo.aspx?id=7224233&Code=v4dkzkYKafKhTo99PpzXvLcgZ4UwA772";
+
 const footerLinks = [
   {
     title: "پلتفرم",
@@ -42,6 +48,35 @@ const contactItems = [
   },
 ];
 
+const EnamadBadge = () => {
+  return (
+    <a
+      href={ENAMAD_HREF}
+      target="_blank"
+      rel="noreferrer"
+      referrerPolicy="origin"
+      aria-label="نماد اعتماد الکترونیکی"
+      className="
+        inline-flex items-center justify-center rounded-xl border border-slate-200/80
+        bg-white p-2 shadow-sm transition-all duration-200
+        hover:-translate-y-0.5 hover:border-[#169976]/25 hover:shadow-md
+        focus-visible:outline-none focus-visible:ring-2
+        focus-visible:ring-[#169976] focus-visible:ring-offset-2
+      "
+    >
+      <img
+        src={ENAMAD_IMG}
+        alt="نماد اعتماد الکترونیکی"
+        referrerPolicy="origin"
+        loading="lazy"
+        decoding="async"
+        className="h-[72px] w-auto object-contain sm:h-[80px]"
+        {...{ code: "v4dkzkYKafKhTo99PpzXvLcgZ4UwA772" }}
+      />
+    </a>
+  );
+};
+
 export const Footer = () => {
   const currentYear = new Intl.DateTimeFormat("fa-IR", {
     year: "numeric",
@@ -64,9 +99,8 @@ export const Footer = () => {
   return (
     <footer
       id="contact"
-      className="relative px-4 overflow-hidden border-t border-[#169976]/10 bg-[#fbfdfb]"
+      className="relative overflow-hidden border-t border-[#169976]/10 bg-[#fbfdfb] px-4"
     >
-      {/* soft background decorations */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-8 h-72 w-72 rounded-full bg-[#169976]/6 blur-3xl"
@@ -78,7 +112,7 @@ export const Footer = () => {
 
       <div className="container relative z-10 mx-auto px-5 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Brand */}
+          {/* Brand + Enamad */}
           <div className="sm:col-span-2 lg:col-span-4">
             <a
               href="/"
@@ -97,8 +131,8 @@ export const Footer = () => {
               variant="body"
               className="mt-4 max-w-sm text-sm leading-7 text-slate-500 sm:text-[15px]"
             >
-              پلتفرم هوشمند مدیریت و برنامه‌ریزی تحصیلی؛ همراه مشاوران،
-              دانش‌آموزان و مراکز آموزشی در مسیر پیشرفت.
+              نرم‌افزار مدیریت مشاوره کنکور؛ همراه مشاوران، دانش‌آموزان و مؤسسات
+              آموزشی در مسیر پیشرفت.
             </Text>
 
             <a
@@ -115,6 +149,14 @@ export const Footer = () => {
               ورود به پلتفرم
               <ArrowUpLeft size={17} strokeWidth={2.2} />
             </a>
+
+            {/* اینماد */}
+            <div className="mt-6">
+              <p className="mb-2 text-xs font-medium text-slate-400">
+                نماد اعتماد
+              </p>
+              <EnamadBadge />
+            </div>
           </div>
 
           {/* Navigation */}
@@ -201,12 +243,18 @@ export const Footer = () => {
 
       {/* Bottom bar */}
       <div className="relative z-10 border-t border-slate-200/70">
-        <div className="container mx-auto flex flex-col items-center justify-between gap-3 px-5 py-5 text-center sm:flex-row sm:px-6 sm:text-right lg:px-8">
+        <div
+          className="
+            container mx-auto flex flex-col items-center justify-between gap-4
+            px-5 py-5 text-center
+            sm:flex-row sm:px-6 sm:text-right lg:px-8
+          "
+        >
           <p className="text-xs leading-6 text-slate-400 sm:text-sm">
             © {currentYear} GeekTest. تمامی حقوق محفوظ است.
           </p>
 
-          <div className="flex items-center gap-4 text-xs sm:text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm">
             <a
               href="/privacy"
               className="text-slate-400 transition-colors hover:text-[#137a5e]"
