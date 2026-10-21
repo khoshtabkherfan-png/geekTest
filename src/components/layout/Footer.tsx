@@ -3,10 +3,10 @@ import Text from "@/components/Text";
 import logo from "@/assets/image/logo.png";
 
 const ENAMAD_HREF =
-  "https://trustseal.enamad.ir/?id=7224233&Code=v4dkzkYKafKhTo99PpzXvLcgZ4UwA772";
+  "https://trustseal.enamad.ir/?id=771559&Code=v4dkzkYKafKhTo99PpzXvLcgZ4UwA772";
 
 const ENAMAD_IMG =
-  "https://trustseal.enamad.ir/logo.aspx?id=7224233&Code=v4dkzkYKafKhTo99PpzXvLcgZ4UwA772";
+  "https://trustseal.enamad.ir/logo.aspx?id=771559&Code=v4dkzkYKafKhTo99PpzXvLcgZ4UwA772";
 
 const footerLinks = [
   {
@@ -51,10 +51,9 @@ const contactItems = [
 const EnamadBadge = () => {
   return (
     <a
-      href={ENAMAD_HREF}
-      target="_blank"
-      rel="noreferrer"
       referrerPolicy="origin"
+      target="_blank"
+      href={ENAMAD_HREF}
       aria-label="نماد اعتماد الکترونیکی"
       className="
         inline-flex items-center justify-center rounded-xl border border-slate-200/80
@@ -65,9 +64,10 @@ const EnamadBadge = () => {
       "
     >
       <img
-        src={ENAMAD_IMG}
-        alt="نماد اعتماد الکترونیکی"
         referrerPolicy="origin"
+        src={ENAMAD_IMG}
+        alt=""
+        style={{ cursor: "pointer" }}
         loading="lazy"
         decoding="async"
         className="h-[72px] w-auto object-contain sm:h-[80px]"
